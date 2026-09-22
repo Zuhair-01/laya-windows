@@ -1,4 +1,6 @@
-import json, time, sys
+import json, platform, sys, time
+from datetime import date, timezone
+
 import laya
 
 QUESTIONS = {
@@ -27,7 +29,16 @@ URGENCY_MAP = {"not_urgent": 0, "soon": 1, "urgent": 2}
 with open("eval_set.json", encoding="utf-8") as f:
     data = json.load(f)
 
-def eval_checkpoint(name, model_id):
+def hardware_label():
+    try:
+        import onnxruntime as ort
+        provider = ort.get_available_providers()[0]
+    except Exception:
+        provider = "pytorch-cpu"
+    return f"{platform.system()} / {provider}"
+
+
+def eval_checkpoint(name, model_id, rows_out):
     print(f"\n=== {name} ({model_id}) ===")
     agent = laya.load(model_id)
     correct_dept = correct_urg = correct_refund = 0
@@ -75,12 +86,31 @@ def eval_checkpoint(name, model_id):
     for lg, st in lang_stats.items():
         print(f"  [{lg}] n={st['n']} dept={st['dept']}/{st['n']} urg={st['urg']}/{st['n']} refund={st['refund']}/{st['n']}")
 
+    hw = hardware_label()
+    today = date.today().isoformat()
+    ms = round(total_time / n * 1000, 1)
+    rows_out.append({"checkpoint": name, "lang": "all", "metric": "department_acc", "value": f"{correct_dept}/{n}", "pass": correct_dept / n >= 0.8, "n": n, "hardware": hw, "date": today})
+    rows_out.append({"checkpoint": name, "lang": "all", "metric": "urgency_acc", "value": f"{correct_urg}/{n}", "pass": correct_urg / n >= 0.8, "n": n, "hardware": hw, "date": today})
+    rows_out.append({"checkpoint": name, "lang": "all", "metric": "refund_acc", "value": f"{correct_refund}/{n}", "pass": correct_refund / n >= 0.8, "n": n, "hardware": hw, "date": today})
+    rows_out.append({"checkpoint": name, "lang": "all", "metric": "latency_ms_per_decision", "value": ms, "pass": ms < 200, "n": n, "hardware": hw, "date": today})
+    for lg, st in lang_stats.items():
+        rows_out.append({"checkpoint": name, "lang": lg, "metric": "department_acc", "value": f"{st['dept']}/{st['n']}", "pass": st["dept"] / st["n"] >= 0.8, "n": st["n"], "hardware": hw, "date": today})
+
+
 if __name__ == "__main__":
     targets = sys.argv[1:] or ["multilingual"]
     catalog = {
         "multilingual": ("laya-multilingual", "convaiinnovations/laya-multilingual"),
         "english": ("laya", "convaiinnovations/laya"),
     }
+    rows_out = []
     for t in targets:
         name, mid = catalog[t]
-        eval_checkpoint(name, mid)
+        eval_checkpoint(name, mid, rows_out)
+
+    from pathlib import Path
+    out_path = Path(__file__).resolve().parent.parent / "docs" / "results.json"
+    existing = json.loads(out_path.read_text(encoding="utf-8")) if out_path.exists() else []
+    existing.extend(rows_out)
+    out_path.write_text(json.dumps(existing, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"\nWrote {len(rows_out)} rows to {out_path}")
