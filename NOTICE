@@ -1,0 +1,15 @@
+Laya Windows
+
+This project is an independent Windows port of Laya
+(https://github.com/NandhaKishorM/laya) by Convai Innovations and contributors,
+and follows the porting approach pioneered by laya-coreml
+(https://github.com/mizorewww/laya-coreml) for Apple Silicon.
+
+Not an official Convai Innovations, Apple, or Microsoft release.
+
+Model weights (convaiinnovations/laya, convaiinnovations/laya-multilingual,
+convaiinnovations/laya-typed-decisions) are downloaded from Hugging Face at
+runtime and are not redistributed in this repository. See their respective
+model cards for license terms.
+
+Licensed under the Apache License, Version 2.0 — see LICENSE.

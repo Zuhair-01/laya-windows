@@ -1,0 +1,22 @@
+[
+  {"id": 1, "lang": "ar", "text": "السلام عليكم، دفعت اشتراك الدورة مرتين بالخطأ، الرجاء استرجاع المبلغ الزائد في أقرب وقت لأني محتاجه ضروري", "label_department": "billing", "label_urgency": "urgent", "label_refund": true},
+  {"id": 2, "lang": "ar", "text": "التطبيق ما عم يفتح الفيديوهات من أمس، ظاهرلي error كل ما بضغط تشغيل", "label_department": "technical", "label_urgency": "soon", "label_refund": false},
+  {"id": 3, "lang": "ar", "text": "بدي اعرف شو الفرق بين باقة الشهر وباقة السنة وشو بتشمل كل وحدة", "label_department": "sales", "label_urgency": "not_urgent", "label_refund": false},
+  {"id": 4, "lang": "ar", "text": "ابني ما عم يقدر يسجل دخول عالحساب من يومين، جربنا كل شي وما زبط، الامتحانات قربت وهو محتاج يدرس", "label_department": "technical", "label_urgency": "urgent", "label_refund": false},
+  {"id": 5, "lang": "ar", "text": "شكرا كتير عالمنصة، ابني تحسن كتير بمادة الرياضيات بفضل الدروس", "label_department": "other", "label_urgency": "not_urgent", "label_refund": false},
+  {"id": 6, "lang": "ar", "text": "اذا ما تم حل المشكلة اليوم رح الغي الاشتراك وامشي لمنصة تانية، هاد ثاني مرة بتصير معي نفس المشكلة", "label_department": "technical", "label_urgency": "urgent", "label_refund": false},
+  {"id": 7, "lang": "ar", "text": "كيف بقدر غير رقم الموبايل المسجل بحسابي؟", "label_department": "technical", "label_urgency": "not_urgent", "label_refund": false},
+  {"id": 8, "lang": "ar", "text": "حابب اعرف اذا في خصم لطلاب البكالوريا هالسنة", "label_department": "sales", "label_urgency": "not_urgent", "label_refund": false},
+  {"id": 9, "lang": "en", "text": "I was charged twice for the same subscription this month, please refund the duplicate charge as soon as possible, I need this money back urgently", "label_department": "billing", "label_urgency": "urgent", "label_refund": true},
+  {"id": 10, "lang": "en", "text": "The app keeps crashing whenever I try to open the physics videos, been happening since the last update", "label_department": "technical", "label_urgency": "soon", "label_refund": false},
+  {"id": 11, "lang": "en", "text": "What's included in the premium plan versus the basic plan?", "label_department": "sales", "label_urgency": "not_urgent", "label_refund": false},
+  {"id": 12, "lang": "en", "text": "My daughter can't log into her account for two days now, we've tried everything, her exams are next week and she needs to study", "label_department": "technical", "label_urgency": "urgent", "label_refund": false},
+  {"id": 13, "lang": "en", "text": "Just wanted to say thank you, the platform really helped my son improve his grades", "label_department": "other", "label_urgency": "not_urgent", "label_refund": false},
+  {"id": 14, "lang": "en", "text": "If this isn't fixed today I'm cancelling my subscription and moving to another platform, this is the second time this has happened", "label_department": "technical", "label_urgency": "urgent", "label_refund": false},
+  {"id": 15, "lang": "en", "text": "How do I change the phone number registered on my account?", "label_department": "technical", "label_urgency": "not_urgent", "label_refund": false},
+  {"id": 16, "lang": "en", "text": "Is there a discount for students taking the Baccalaureate exam this year?", "label_department": "sales", "label_urgency": "not_urgent", "label_refund": false},
+  {"id": 17, "lang": "ar", "text": "دفعت الاشتراك من اسبوع ولسا ما فعلتوا الحساب، هاد مش مقبول ابدا", "label_department": "billing", "label_urgency": "urgent", "label_refund": false},
+  {"id": 18, "lang": "en", "text": "Payment went through but I still don't have access to the course, been a week now, this is unacceptable", "label_department": "billing", "label_urgency": "urgent", "label_refund": false},
+  {"id": 19, "lang": "ar", "text": "ممكن فاتورة رسمية عن الدفعة الأخيرة تبعي؟", "label_department": "billing", "label_urgency": "not_urgent", "label_refund": false},
+  {"id": 20, "lang": "en", "text": "Can I get an official invoice for my last payment?", "label_department": "billing", "label_urgency": "not_urgent", "label_refund": false}
+]
