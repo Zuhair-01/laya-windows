@@ -38,15 +38,15 @@
 ## Why this exists
 
 [`laya-coreml`](https://github.com/mizorewww/laya-coreml) ports the [Laya](https://github.com/NandhaKishorM/laya)
-typed-decision model onto Apple's Neural Engine — macOS + Apple Silicon only. Most of the
+typed-decision model onto Apple's Neural Engine. macOS and Apple Silicon only. Most of the
 world, and most of our own stack, runs Windows. **Laya Windows** ports the same idea onto
-**ONNX Runtime + DirectML**, Microsoft's cross-vendor GPU inference stack — so it runs on
+**ONNX Runtime + DirectML**, Microsoft's cross-vendor GPU inference stack, so it runs on
 **any DirectX 12 GPU** (NVIDIA, AMD, Intel, integrated) with no CUDA requirement, plus a
 first-class **Arabic** demo and evaluation suite the original project doesn't ship.
 
-Laya itself: evaluate typed questions (`choice`, `score`, `noul`) over any text or JSON
-state, in a single forward pass. No autoregressive decoding, nothing to parse, nothing
-to hallucinate — you get calibrated probabilities back, not a wall of generated text.
+Laya itself evaluates typed questions (`choice`, `score`, `noul`) over any text or JSON
+state in a single forward pass. No autoregressive decoding, nothing to parse. You get
+calibrated probabilities back, not a wall of generated text.
 
 ```python
 # Full typed-decision API (CPU/CUDA via PyTorch — works today, any OS):
@@ -69,11 +69,11 @@ vector = engine.embed("تم خصم المبلغ مرتين من حسابي")
 
 ## Laya Windows vs. TypeSafe Jev
 
-[Jev](https://typesafe.ai/) is a commercial "System One" model from TypeSafe announced in
-September 2026 — same non-generative, typed-probability category as Laya (`choice`/`score`/
-`noul` answers, no token generation). It's closed-weight and API-metered. **Laya Windows**
-is the open-weight route to the same category: self-hosted, Apache-2.0, no per-call billing,
-running on your own Windows GPU instead of TypeSafe's cloud.
+[Jev](https://typesafe.ai/) is a commercial "System One" model from TypeSafe, announced in
+September 2026, in the same non-generative, typed-probability category as Laya (`choice`/
+`score`/`noul` answers, no token generation). It's closed-weight and API-metered. **Laya
+Windows** is the open-weight route to the same category: self-hosted, Apache-2.0, no
+per-call billing, running on your own Windows GPU instead of TypeSafe's cloud.
 
 | | TypeSafe Jev | Laya Windows |
 |---|---|---|
@@ -96,7 +96,8 @@ running on your own Windows GPU instead of TypeSafe's cloud.
 ## Benchmarks
 
 **Live, searchable results: [zuhair-01.github.io/laya-windows](https://zuhair-01.github.io/laya-windows/)**
-— sortable table, generated only from real committed runs of `bench/run_eval.py` (department
+
+A sortable table, generated only from real committed runs of `bench/run_eval.py` (department
 routing, urgency scoring, refund-intent detection, Arabic + English mixed). No estimated
 numbers are published here or in this README; the page says so plainly when it's empty.
 See [`bench/`](bench/) for the harness itself, and [CONTRIBUTING.md](CONTRIBUTING.md) to add
@@ -128,7 +129,7 @@ modern Windows — no separate GPU driver stack to install beyond your normal GP
 - [x] DirectML / CPU inference engine
 - [x] Dynamic int8 quantization
 - [x] Arabic + English triage benchmark harness
-- [ ] Decision-head (RL projection layer) full ONNX port — currently loaded from the
+- [ ] Decision-head (RL projection layer) full ONNX port. Currently loaded from the
       original `transformers` checkpoint; encoder runs on DirectML, head runs on CPU.
       Tracked in [#1](https://github.com/Zuhair-01/laya-windows/issues/1).
 
@@ -137,11 +138,11 @@ This project is upfront about what's ported and what isn't — same spirit as up
 
 ## Use cases
 
-- **Support/lead triage** — route incoming messages by department, urgency, refund/churn
+- **Support/lead triage**: route incoming messages by department, urgency, refund/churn
   intent, in Arabic or English, without an LLM call.
-- **Local classification gate** — cheap first-pass filter (spam, urgency, intent) ahead of
+- **Local classification gate**: cheap first-pass filter (spam, urgency, intent) ahead of
   an LLM, cutting API cost on high-volume inboxes.
-- **Offline/on-prem deployments** — no cloud dependency, runs on a normal Windows machine.
+- **Offline/on-prem deployments**: no cloud dependency, runs on a normal Windows machine.
 
 ## FAQ
 

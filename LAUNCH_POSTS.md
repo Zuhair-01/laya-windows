@@ -14,9 +14,9 @@ yet. Once it does, these can be updated with real figures, not before.
 
 **Body:**
 Wanted a small local classifier model that doesn't hallucinate for routing/triage work, and
-kept running into the same wall: the only accelerated build of Laya (a non-generative typed-
-decision model — answers `choice`/`score`/`yes-no` in one forward pass) is `laya-coreml`,
-which is Apple Silicon only. No Windows path.
+kept running into the same wall: the only accelerated build of Laya (a non-generative
+typed-decision model that answers `choice`/`score`/`yes-no` in one forward pass) is
+`laya-coreml`, and it's Apple Silicon only. No Windows path.
 
 So I ported it: ONNX Runtime + DirectML, runs on any DX12 GPU (NVIDIA/AMD/Intel), no CUDA
 needed. Also added an Arabic evaluation benchmark since the original never tested
@@ -25,7 +25,7 @@ non-English.
 Repo: https://github.com/Zuhair-01/laya-windows
 Live results page (updates as real benchmark runs land, no hardcoded numbers): https://zuhair-01.github.io/laya-windows/
 
-Status is in the README as-is — encoder's ported, the RL decision-head still falls back to
+Status is in the README as-is. Encoder's ported, the RL decision-head still falls back to
 CPU/PyTorch while I finish that piece (issue #1). If you hit this same Mac-only wall, a star
 helps others find it, and PRs on the decision-head port are genuinely welcome.
 
@@ -37,15 +37,15 @@ helps others find it, and PRs on the decision-head port are genuinely welcome.
 
 **Body:**
 Laya (from Convai Innovations) and TypeSafe's Jev are both in a category some are calling
-"System One models" — instead of generating text, they answer typed questions (categorical
+"System One models". Instead of generating text, they answer typed questions (categorical
 choice, ordinal score, boolean) in a single forward pass with calibrated probabilities.
-Jev is closed/API-only; Laya is open-weight but the only accelerated port (`laya-coreml`)
-only runs on Apple Neural Engine.
+Jev is closed and API-only; Laya is open-weight, but the only accelerated port
+(`laya-coreml`) only runs on Apple Neural Engine.
 
 Wrote a Windows port using ONNX Runtime + DirectML instead, so it's usable on any DX12 GPU.
-Included a benchmark harness (department routing / urgency scoring / refund-intent
-detection, Arabic + English) since I wanted real numbers before making any claims — results
-publish to a live page as they land, not hardcoded into the README.
+Included a benchmark harness (department routing, urgency scoring, refund-intent detection,
+Arabic + English) since I wanted real numbers before making any claims. Results publish to
+a live page as they land, not hardcoded into the README.
 
 https://github.com/Zuhair-01/laya-windows
 
@@ -72,7 +72,7 @@ wanted the numbers to be checkable, not just claimed.
 
 https://github.com/Zuhair-01/laya-windows
 
-Open to PRs — the decision-head ONNX port (still falls back to CPU) is the main thing left,
+Open to PRs. The decision-head ONNX port (still falls back to CPU) is the main thing left,
 tracked in issue #1. If this saves you the same Mac-only wall I hit, a star helps the next
 person searching find it.
 
@@ -80,11 +80,11 @@ person searching find it.
 
 ## r/selfhosted
 
-**Title:** Self-hosted alternative to TypeSafe's Jev (typed-decision AI) — runs on your own Windows GPU
+**Title:** Self-hosted alternative to TypeSafe's Jev (typed-decision AI), runs on your own Windows GPU
 
 **Body:**
 Routing/triage tasks (which support ticket goes where, is this urgent, is this a refund
-request) are exactly the kind of thing people end up sending to a paid LLM API — per-token
+request) are exactly the kind of thing people end up sending to a paid LLM API: per-token
 cost, data leaves the box, for a decision that's really just "pick one of four categories."
 
 TypeSafe's Jev productized this pattern as a commercial API. This is the self-hosted route:
@@ -101,7 +101,7 @@ https://github.com/Zuhair-01/laya-windows
 
 **Body:**
 Most local-AI projects target Mac (Core ML) or Linux/CUDA first and Windows support is an
-afterthought. This one flips that — it's a Windows-first port of an open decision-making AI
+afterthought. This one flips that. It's a Windows-first port of an open decision-making AI
 model, using DirectML (built into Windows, works on any GPU vendor) instead of requiring
 CUDA or a Mac.
 
@@ -115,8 +115,8 @@ https://github.com/Zuhair-01/laya-windows
 
 **Body:**
 Technical writeup-adjacent: `laya-coreml` ports a typed-decision AI model to Apple's Neural
-Engine. I wrote the equivalent for Windows — ONNX export of the encoder, DirectML execution
-provider (GPU-vendor-agnostic, unlike CUDA), dynamic int8 quantization via onnxruntime.
+Engine. I wrote the equivalent for Windows: ONNX export of the encoder, a DirectML execution
+provider (GPU-vendor-agnostic, unlike CUDA), and dynamic int8 quantization via onnxruntime.
 Repo includes the export/quantize scripts if that's useful as a reference for porting other
 HF models off Core ML onto Windows.
 
@@ -129,19 +129,19 @@ https://github.com/Zuhair-01/laya-windows
 **Title:** Show HN: Laya Windows – open-source, self-hosted alternative to TypeSafe's Jev
 
 **Body:**
-Jev (TypeSafe, launched last week) is a commercial "System One" model — instead of
+Jev (TypeSafe, launched last week) is a commercial "System One" model. Instead of
 generating text, it answers typed questions (choice/score/yes-no) with calibrated
 probabilities in one forward pass. Same category as Laya, an open-weight model from Convai
 Innovations, whose only existing accelerated port (`laya-coreml`) is Apple Silicon only.
 
 I ported it to Windows: ONNX Runtime + DirectML (works on any DX12 GPU, no CUDA needed),
-plus a benchmark harness so any accuracy/latency claims are checkable, not just stated —
-results publish to a live page as real runs land.
+plus a benchmark harness so any accuracy/latency claims are checkable, not just stated.
+Results publish to a live page as real runs land.
 
 https://github.com/Zuhair-01/laya-windows
 
 Still open: the RL decision-head currently falls back to CPU/PyTorch rather than running
-fully on DirectML — documented as open work, not hidden.
+fully on DirectML. Documented as open work, not hidden.
 
 ---
 
