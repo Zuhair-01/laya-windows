@@ -3,8 +3,9 @@
 </p>
 
 <h1 align="center">Laya Windows</h1>
-<p align="center"><b>Typed decisions, zero generated tokens — ported off macOS-only Core ML onto ONNX Runtime + DirectML, so it runs on any Windows PC.</b></p>
-<p align="center"><i>An open-source, Windows-native alternative to <a href="https://typesafe.ai/">TypeSafe's Jev</a> — same "System One" typed-decision category, MIT/Apache-2.0, runs on your own hardware.</i></p>
+<p align="center"><b>The open-source, self-hosted decision engine for Windows</b></p>
+<p align="center">Typed, non-generative AI decisions — <code>choice</code> / <code>score</code> / <code>noul</code> — in a single forward pass, with calibrated probabilities and zero hallucination risk. Ported off macOS-only Core ML onto ONNX Runtime + DirectML, so it runs on any Windows PC.</p>
+<p align="center"><i>Same category as <a href="https://typesafe.ai/">TypeSafe's Jev</a> — open-weight, Apache-2.0, and yours to run.</i></p>
 <p align="center">
   🌐 <a href="README.ar.md">العربية</a> ·
   <a href="README.zh-CN.md">中文</a> ·
