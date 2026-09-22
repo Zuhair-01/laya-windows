@@ -4,7 +4,19 @@
 
 <h1 align="center">Laya Windows</h1>
 <p align="center"><b>Typed decisions, zero generated tokens — ported off macOS-only Core ML onto ONNX Runtime + DirectML, so it runs on any Windows PC.</b></p>
-<p align="center">النسخة العربية من هذا الملف: <a href="README.ar.md">README.ar.md</a></p>
+<p align="center"><i>An open-source, Windows-native alternative to <a href="https://typesafe.ai/">TypeSafe's Jev</a> — same "System One" typed-decision category, MIT/Apache-2.0, runs on your own hardware.</i></p>
+<p align="center">
+  🌐 <a href="README.ar.md">العربية</a> ·
+  <a href="README.zh-CN.md">中文</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="README.pt-BR.md">Português</a> ·
+  <a href="README.hi.md">हिन्दी</a> ·
+  <a href="README.ru.md">Русский</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.fr.md">Français</a> ·
+  <a href="README.ko.md">한국어</a>
+</p>
 
 <p align="center">
   <a href="https://github.com/Zuhair-01/laya-windows/actions"><img src="https://img.shields.io/github/actions/workflow/status/Zuhair-01/laya-windows/ci.yml?branch=main&label=build" alt="build status"></a>
@@ -53,6 +65,22 @@ from laya_windows import LayaWindowsEngine
 engine = LayaWindowsEngine.from_dir("models")
 vector = engine.embed("تم خصم المبلغ مرتين من حسابي")
 ```
+
+## Laya Windows vs. TypeSafe Jev
+
+[Jev](https://typesafe.ai/) is a commercial "System One" model from TypeSafe announced in
+September 2026 — same non-generative, typed-probability category as Laya (`choice`/`score`/
+`noul` answers, no token generation). It's closed-weight and API-metered. **Laya Windows**
+is the open-weight route to the same category: self-hosted, Apache-2.0, no per-call billing,
+running on your own Windows GPU instead of TypeSafe's cloud.
+
+| | TypeSafe Jev | Laya Windows |
+|---|---|---|
+| Weights | Closed, API-only | Open (Apache-2.0), self-hosted |
+| Cost model | Per-token API pricing | Free, your own hardware |
+| Deployment | Cloud API | Local — Windows, any DX12 GPU or CPU |
+| Data | Leaves your machine | Stays local |
+| Arabic | Not documented | Dedicated benchmark suite |
 
 ## What's different from the Mac-only original
 
